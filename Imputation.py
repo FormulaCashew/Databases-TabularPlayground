@@ -170,7 +170,7 @@ num_cols = df.select_dtypes(include=[np.number]).columns.tolist()
 if not num_cols:
     raise ValueError("No numeric columns")
 cols_graph = num_cols[:4]
-plot_box_hist(df, cols_graph, "Starting Dataframe", save_path="./figures/starting_dataframe_")
+plot_box_hist(df, cols_graph, "Starting Dataframe", save_path="{PATH_TO_IMAGES}/starting_dataframe_")
 
 # %%
 if STRATIFY_BY is None:
@@ -183,32 +183,32 @@ print("Subsample:", df_sub.shape)
 train, df_subsam = train_test_split(df, test_size=0.05, stratify=None)
 
 # %%
-compare_2df_hist(df, df_subsam, df, cols_graph, save_path="./figures/hist_original_subsampled_")
-compare_2df_box(df, df_subsam, df, cols_graph, save_path="./figures/box_original_subsampled_")
+compare_2df_hist(df, df_subsam, df, cols_graph, save_path="{PATH_TO_IMAGES}/hist_original_subsampled_")
+compare_2df_box(df, df_subsam, df, cols_graph, save_path="{PATH_TO_IMAGES}/box_original_subsampled_")
 
 # %%
 df_mean = impute_data(df_subsam, method='mean')
 df_knn = impute_data(df_subsam, method='knn', k_neighbors=3)
 
 # %%
-compare_2df_hist(df_knn, df_subsam, df_subsam, cols_graph, save_path="./figures/hist_imputed-knn_subsampled_")
-compare_2df_box(df_knn, df_subsam, df_subsam, cols_graph, save_path="./figures/box_imputed-knn_subsampled_")
+compare_2df_hist(df_knn, df_subsam, df_subsam, cols_graph, save_path="{PATH_TO_IMAGES}/hist_imputed-knn_subsampled_")
+compare_2df_box(df_knn, df_subsam, df_subsam, cols_graph, save_path="{PATH_TO_IMAGES}/box_imputed-knn_subsampled_")
 
 # %%
-compare_2df_hist(df_mean, df_subsam, df_subsam, cols_graph, save_path="./figures/hist_imputed-mean_subsampled_")
-compare_2df_box(df_mean, df_subsam, df_subsam, cols_graph, save_path="./figures/box_imputed-mean_subsampled_")
+compare_2df_hist(df_mean, df_subsam, df_subsam, cols_graph, save_path="{PATH_TO_IMAGES}/hist_imputed-mean_subsampled_")
+compare_2df_box(df_mean, df_subsam, df_subsam, cols_graph, save_path="{PATH_TO_IMAGES}/box_imputed-mean_subsampled_")
 
 # %%
 df_norm_mean = normalize(df_mean)
 df_norm_knn = normalize(df_knn)
 
 # %%
-compare_2df_hist(df_norm_knn, df_subsam, df_subsam, cols_graph, save_path="./figures/box_imputed-norm-knn_subsampled_")
-compare_2df_box(df_norm_knn, df_subsam, df_subsam, cols_graph, save_path="./figures/box_imputed-norm-knn_subsampled_")
+compare_2df_hist(df_norm_knn, df_subsam, df_subsam, cols_graph, save_path="{PATH_TO_IMAGES}/box_imputed-norm-knn_subsampled_")
+compare_2df_box(df_norm_knn, df_subsam, df_subsam, cols_graph, save_path="{PATH_TO_IMAGES}/box_imputed-norm-knn_subsampled_")
 
 # %%
-compare_2df_hist(df_norm_mean, df_subsam, df_subsam, cols_graph, save_path="./figures/box_imputed-norm-mean_subsampled_")
-compare_2df_box(df_norm_mean, df_subsam, df_subsam, cols_graph, save_path="./figures/box_imputed-norm-mean_subsampled_")
+compare_2df_hist(df_norm_mean, df_subsam, df_subsam, cols_graph, save_path="{PATH_TO_IMAGES}/box_imputed-norm-mean_subsampled_")
+compare_2df_box(df_norm_mean, df_subsam, df_subsam, cols_graph, save_path="{PATH_TO_IMAGES}/box_imputed-norm-mean_subsampled_")
 
 # %%
 df_sub.to_csv("subsample.csv", index=False)
