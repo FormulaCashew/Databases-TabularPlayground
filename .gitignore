@@ -1,0 +1,7 @@
+figures/
+
+# Ignore compiled files
+*.o
+*.exe
+*.csv
+*.sqlite
