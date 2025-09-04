@@ -10,6 +10,7 @@ from sklearn.model_selection import train_test_split
 
 
 CSV_PATH = "datos_filtrados.csv"
+PATH_TO_IMAGES = "./figures"
 SEP = ","
 N_SAMPLE = 50000
 STRATIFY_BY = None
